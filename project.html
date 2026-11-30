@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Connect India</title>
+    <link rel="stylesheet" href="project.css">
+</head>
+<body onload="initApp()">
+
+    <div id="authSection" class="card login-box">
+        <h2>Blood Connect India</h2>
+
+        <div id="loginBox">
+            <p class="subtitle">Login to enter the portal</p>
+
+            <form onsubmit="handleLogin(event)">
+                <input type="email" id="loginEmail" placeholder="Enter email" required>
+                
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+                 
+                <button type="submit">Login</button>
+                <div class="forgot-password">
+                    <a href="#" onclick="forgot-password(event)">
+                        Forgot Password?
+                    </a>
+
+                </div>
+            </form>
+
+            <p class="switch-text">
+                New user? <a href="#" onclick="toggleAuthMode('signup')">Register here</a>
+            </p>
+            <div class="demo-info">
+                <strong>Example Login:</strong><br>
+                Email: <b>Aarav@gmail.com</b><br>
+                Password: <b>12345</b>
+            </div>
+        </div>
+        <div id="signupBox" class="hidden">
+            <p class="subtitle">Create your account first to login</p>
+
+            <div class="demo-info">
+                <strong>Example Register:</strong><br>
+                Name: <b>Aarav </b><br>
+                Email: <b>aarav@example.com</b><br>
+                Password: <b>pass123</b>
+            </div>
+
+            <form onsubmit="handleSignup(event)">
+                <input type="text" id="regUserName" placeholder="Full Name (e.g. Aarav Mehta)" required>
+                <input type="email" id="regUserEmail" placeholder="Email (e.g. aarav@example.com)" required>
+                <input type="password" id="regUserPassword" placeholder="Create Password (e.g. pass123)" required>
+                <button type="submit">Register Account</button>
+            </form>
+
+            <p class="switch-text">
+                Already have an account? <a href="#" onclick="toggleAuthMode('login')">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="appPortal" class="hidden">
+        <nav>
+            <div class="logo">Blood Connect India</div>
+            <div class="nav-links">
+                <a href="#" onclick="showModule('homeModule')">Home</a>
+                <a href="#" onclick="showModule('findDonorModule')">Find Donor</a>
+                <a href="#" onclick="showModule('registerModule')">Donate Register</a>
+                <a href="#" onclick="showModule('emergencyModule')">Emergency</a>
+                <a href="#" onclick="showModule('bloodBanksModule')">Blood Banks</a>
+                <a href="#" onclick="logout()" class="logout-link">Logout</a>
+            </div>
+        </nav>
+
+        <div class="container">
+
+            <section id="homeModule" class="module-section">
+                <div class="card center-box">
+                    <h1>One Drop Can Save a Life</h1>
+                    <p class="hero-text">
+                        Blood Connect India connects voluntary blood donors, patients, and blood banks across India quickly and reliably.
+                    </p>
+                    <button class="btn-auto" onclick="showModule('findDonorModule')">
+                        Find a Donor Now
+                    </button>
+                </div>
+
+                <div class="grid">
+                    <div class="stat-card">
+                        <h2>250+</h2>
+                        <p>Active Donors</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>85+</h2>
+                        <p>Connected Blood Banks</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>24/7</h2>
+                        <p>Emergency Support</p>
+                    </div>
+                </div>
+            </section>
+            <section id="findDonorModule" class="module-section hidden">
+                <div class="card">
+                    <h2>Find a Blood Donor</h2>
+                    <div class="grid">
+                        <select id="searchGroup" onchange="displayDonors()">
+                            <option value="">Blood Groups</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            
+                        </select>
+                        <input type="text" id="searchCity" onkeyup="displayDonors()" placeholder="Search by city (e.g. Rajkot)">
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Donor Name</th>
+                                <th>Blood Group</th>
+                                <th>City</th>
+                                <th>Contact Number</th>
+                                <th>Action</th>
+                            </tr>
+                            
+                        </thead>
+                        <tbody id="donorList"></tbody>
+
+                    </table>
+                </div>
+            </section>
+            <section id="registerModule" class="module-section hidden">
+                <div class="card form-box">
+                    <h2>Register as a Blood Donor</h2>
+                    <form id="regForm" onsubmit="registerDonor(event)">
+                        <input type="text" id="dName" placeholder="Full Name" required>
+                        <select id="dGroup" required>
+                            <option value="">Select Blood Group</option>
+                           <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                        <input type="text" id="dCity" placeholder="City" required>
+                        <input type="tel" id="dPhone" placeholder="Mobile Number" required>
+                        <button type="submit">Register Donor</button>
+                    </form>
+                </div>
+            </section>
+            <section id="emergencyModule" class="module-section hidden">
+                <div class="card">
+                    <h2>Emergency Blood Request</h2>
+                    <form id="emgForm" onsubmit="submitEmergency(event)">
+                        <input type="text" id="pName" placeholder="Patient Name" required>
+                        <select id="pGroup" required>
+                            <option value="">Required Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                        <input type="text" id="hospital" placeholder="Hospital Name and City" required>
+                        <button type="submit">Send Urgent Alert</button>
+                    </form>
+                </div>
+
+                <div id="emergencyFeed"></div>
+            </section>
+            <section id="bloodBanksModule" class="module-section hidden">
+                <div class="card">
+                    <h2>Blood Banks and Live Stock Check</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Blood Bank Name</th>
+                                <th>City</th>
+                                <th>Available Blood Group</th>
+                                <th>Unit</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Indian Red Cross Society</td>
+                                <td>New Delhi</td>
+                                <td>A+,AB-,O+,B+</td>
+                                <td>20,15,9,25</td>
+                                <td><span class="badge">Open 24/7</span></td>
+                            </tr>
+                            <tr>
+                                <td>Prathama Blood Centre</td>
+                                <td>Ahmedabad</td>
+                                <td>O-, AB+, A+</td>
+                                <td>13,21,12</td>
+                                <td><span class="badge">Open 24/7</span></td>
+                            </tr>
+                            <tr>
+                                <td>Life Blood center</td>
+                                <td>Rajkot</td>
+                                <td>B+ , O+, A-, AB+,AB- </td>
+                                <td>22,14,25,23,18</td>
+                                <td><span class="badge">Open 24/7</span></td>
+                            </tr>
+                            <tr>
+                                <td>AMA Blood Center </td>
+                                <td>Prayagraj</td>
+                                <td>A+,AB-,O-,B+</td>
+                                <td>11,8,5,15</td>
+                                <td><span class="badge">open 24/7</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="project.js"></script>
+</body>
+</html>
